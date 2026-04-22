@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit an Event or Incident | Zeroport Cyber Calendar</title>
+<meta name="description" content="Submit a missing cybersecurity event or historical incident to the Zeroport Cyber Calendar. All submissions are reviewed before publishing.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zeroport-cyber-calendar.netlify.app/submit.html">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --zp-black:   #1B191F;
+  --zp-dark1:   #272036;
+  --zp-dark2:   #372E4B;
+  --zp-purple:  #8846FF;
+  --zp-purple-dim: rgba(136,70,255,0.15);
+  --zp-purple-border: rgba(136,70,255,0.35);
+  --zp-white:   #FFFFFF;
+  --zp-light:   #E6E6E6;
+  --zp-muted:   #9B96A8;
+  --zp-surface: #1E1B27;
+  --zp-card:    #231F2E;
+  --zp-border:  rgba(255,255,255,0.07);
+  --font:       'Space Grotesk', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--zp-black); color: var(--zp-white); font-family: var(--font); font-size: 15px; line-height: 1.6; min-height: 100vh; }
+
+/* TOPBAR */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 56px; background: var(--zp-surface); border-bottom: 1px solid var(--zp-border); position: sticky; top: 0; z-index: 100; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--zp-white); font-weight: 600; font-size: 16px; }
+.brand svg { width: 28px; height: 28px; }
+.nav-links { display: flex; align-items: center; gap: 20px; }
+.nav-links a { color: var(--zp-muted); text-decoration: none; font-size: 14px; transition: color 0.15s; }
+.nav-links a:hover { color: var(--zp-white); }
+.nav-links a.active { color: var(--zp-purple); }
+.btn-demo { background: var(--zp-purple); color: #fff; border: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
+
+/* PAGE */
+.page { max-width: 800px; margin: 0 auto; padding: 60px 24px 80px; }
+.page-header { margin-bottom: 48px; }
+.page-header h1 { font-size: 32px; font-weight: 700; color: var(--zp-white); margin-bottom: 12px; }
+.page-header p { color: var(--zp-muted); font-size: 16px; max-width: 560px; line-height: 1.7; }
+
+/* TABS */
+.tab-bar { display: flex; gap: 0; border: 1px solid var(--zp-border); border-radius: 8px; overflow: hidden; margin-bottom: 40px; width: fit-content; }
+.tab-btn { padding: 10px 28px; background: var(--zp-surface); color: var(--zp-muted); border: none; cursor: pointer; font-family: var(--font); font-size: 14px; font-weight: 500; transition: all 0.15s; }
+.tab-btn:not(:last-child) { border-right: 1px solid var(--zp-border); }
+.tab-btn.active { background: var(--zp-purple-dim); color: var(--zp-purple); }
+.tab-btn:hover:not(.active) { color: var(--zp-white); }
+
+/* PANELS */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* CARDS */
+.method-card { background: var(--zp-card); border: 1px solid var(--zp-border); border-radius: 12px; padding: 32px; margin-bottom: 24px; }
+.method-card h2 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--zp-white); }
+.method-card .badge { display: inline-block; background: var(--zp-purple-dim); color: var(--zp-purple); border: 1px solid var(--zp-purple-border); border-radius: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.method-card p { color: var(--zp-muted); font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+.method-card ul { color: var(--zp-muted); font-size: 14px; line-height: 1.9; padding-left: 20px; margin-bottom: 20px; }
+.method-card ul li { margin-bottom: 2px; }
+.divider { border: none; border-top: 1px solid var(--zp-border); margin: 32px 0; }
+
+/* FORMS */
+.form-group { margin-bottom: 20px; }
+label { display: block; font-size: 13px; font-weight: 500; color: var(--zp-light); margin-bottom: 6px; }
+label .req { color: var(--zp-purple); margin-left: 2px; }
+input[type="text"], input[type="url"], input[type="date"], select, textarea {
+  width: 100%; background: var(--zp-surface); border: 1px solid var(--zp-border); border-radius: 6px;
+  color: var(--zp-white); font-family: var(--font); font-size: 14px; padding: 10px 14px;
+  transition: border-color 0.15s; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--zp-purple); }
+select option { background: var(--zp-dark1); }
+textarea { min-height: 100px; resize: vertical; }
+.form-hint { font-size: 12px; color: var(--zp-muted); margin-top: 5px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+/* BUTTONS */
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--zp-purple); color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: opacity 0.15s; }
+.btn-primary:hover { opacity: 0.88; }
+.btn-github { background: #24292e; border: 1px solid rgba(255,255,255,0.15); }
+.btn-github:hover { opacity: 0.88; }
+
+/* SUCCESS */
+.success-msg { display: none; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; padding: 20px 24px; color: #4ade80; font-size: 14px; margin-top: 20px; }
+
+/* REVIEW NOTE */
+.review-note { background: var(--zp-purple-dim); border: 1px solid var(--zp-purple-border); border-radius: 8px; padding: 16px 20px; margin-top: 40px; font-size: 13px; color: var(--zp-light); line-height: 1.6; }
+.review-note strong { color: var(--zp-purple); }
+
+/* FOOTER */
+footer { text-align: center; padding: 32px; border-top: 1px solid var(--zp-border); color: var(--zp-muted); font-size: 13px; }
+footer a { color: var(--zp-purple); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="28" height="28" rx="6" fill="#8846FF"/>
+      <path d="M7 14L14 7L21 14L14 21L7 14Z" fill="white"/>
+    </svg>
+    Zeroport Cyber Calendar
+  </a>
+  <div class="nav-links">
+    <a href="/">← Back to Calendar</a>
+    <a href="/submit.html" class="active">Submit</a>
+    <a href="https://zeroport.com/demo" target="_blank" rel="noopener" class="btn-demo">Book a demo</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="page-header">
+    <h1>Submit an Entry</h1>
+    <p>Know of a cybersecurity conference we missed, or a historical incident that should be in the record? Submit it below. Every submission is reviewed by Zeroport before it goes live — no junk, no spam.</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('event', this)">Upcoming Event</button>
+    <button class="tab-btn" onclick="switchTab('incident', this)">Historical Incident</button>
+  </div>
+
+  <!-- UPCOMING EVENT -->
+  <div id="panel-event" class="panel active">
+
+    <div class="method-card">
+      <div class="badge">Recommended</div>
+      <h2>Submit via GitHub</h2>
+      <p>Opens a pre-filled GitHub Issue. Requires a GitHub account — takes 30 seconds. Your submission goes directly into our review queue.</p>
+      <ul>
+        <li>Fill the form below</li>
+        <li>Click "Open GitHub Issue" — it pre-fills the form for you</li>
+        <li>Click Submit on GitHub</li>
+        <li>We review and add it within a few days</li>
+      </ul>
+
+      <form id="github-event-form">
+        <div class="form-group">
+          <label>Event name <span class="req">*</span></label>
+          <input type="text" id="ev-title" placeholder="e.g. BSides London 2026" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start date <span class="req">*</span></label>
+            <input type="date" id="ev-start" required>
+          </div>
+          <div class="form-group">
+            <label>End date</label>
+            <input type="date" id="ev-end">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Location <span class="req">*</span></label>
+            <input type="text" id="ev-location" placeholder="e.g. London, UK or Online">
+          </div>
+          <div class="form-group">
+            <label>Region <span class="req">*</span></label>
+            <select id="ev-region">
+              <option value="">Select region</option>
+              <option>Global</option>
+              <option>North America</option>
+              <option>Europe</option>
+              <option>Asia-Pacific</option>
+              <option>Middle East</option>
+              <option>Africa</option>
+              <option>Latin America</option>
+              <option>Online</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category <span class="req">*</span></label>
+            <select id="ev-category">
+              <option value="">Select category</option>
+              <option value="conference">Conference</option>
+              <option value="hacker-conference">Hacker Conference</option>
+              <option value="training">Training</option>
+              <option value="summit">Summit</option>
+              <option value="expo">Expo</option>
+              <option value="ctf">CTF</option>
+              <option value="webinar">Webinar</option>
+              <option value="workshop">Workshop</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Official URL <span class="req">*</span></label>
+            <input type="url" id="ev-url" placeholder="https://">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Brief description</label>
+          <textarea id="ev-desc" placeholder="One or two sentences about the event (optional)"></textarea>
+        </div>
+        <button type="button" class="btn-primary btn-github" onclick="submitEventGitHub()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          Open GitHub Issue
+        </button>
+      </form>
+    </div>
+
+    <div class="method-card">
+      <div class="badge" style="background:rgba(255,255,255,0.06);color:var(--zp-muted);border-color:var(--zp-border)">No GitHub account?</div>
+      <h2>Submit without GitHub</h2>
+      <p>Use this form instead. We'll receive your submission by email and review it manually.</p>
+      <form name="submit-event" method="POST" data-netlify="true" onsubmit="showSuccess(event, 'netlify-event-success')">
+        <input type="hidden" name="form-name" value="submit-event">
+        <div class="form-group">
+          <label>Event name <span class="req">*</span></label>
+          <input type="text" name="title" placeholder="e.g. BSides London 2026" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start date <span class="req">*</span></label>
+            <input type="date" name="start_date" required>
+          </div>
+          <div class="form-group">
+            <label>End date</label>
+            <input type="date" name="end_date">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Location <span class="req">*</span></label>
+            <input type="text" name="location" placeholder="e.g. London, UK or Online" required>
+          </div>
+          <div class="form-group">
+            <label>Region <span class="req">*</span></label>
+            <select name="region" required>
+              <option value="">Select region</option>
+              <option>Global</option>
+              <option>North America</option>
+              <option>Europe</option>
+              <option>Asia-Pacific</option>
+              <option>Middle East</option>
+              <option>Africa</option>
+              <option>Latin America</option>
+              <option>Online</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category <span class="req">*</span></label>
+            <select name="category" required>
+              <option value="">Select category</option>
+              <option>Conference</option>
+              <option>Hacker Conference</option>
+              <option>Training</option>
+              <option>Summit</option>
+              <option>Expo</option>
+              <option>CTF</option>
+              <option>Webinar</option>
+              <option>Workshop</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Official URL <span class="req">*</span></label>
+            <input type="url" name="url" placeholder="https://" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Brief description</label>
+          <textarea name="description" placeholder="One or two sentences about the event (optional)"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Your email (optional — for follow-up only)</label>
+          <input type="text" name="email" placeholder="you@example.com">
+          <div class="form-hint">Not published. Used only if we need to clarify details.</div>
+        </div>
+        <button type="submit" class="btn-primary">Send submission</button>
+        <div class="success-msg" id="netlify-event-success">Received — thank you. We'll review and add it within a few days.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HISTORICAL INCIDENT -->
+  <div id="panel-incident" class="panel">
+
+    <div class="method-card">
+      <div class="badge">Recommended</div>
+      <h2>Submit via GitHub</h2>
+      <p>Opens a pre-filled GitHub Issue for a historical cyber incident. Requires a GitHub account.</p>
+
+      <form id="github-incident-form">
+        <div class="form-group">
+          <label>Incident name <span class="req">*</span></label>
+          <input type="text" id="inc-title" placeholder="e.g. NotPetya ransomware campaign">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Year <span class="req">*</span></label>
+            <input type="text" id="inc-year" placeholder="e.g. 2017">
+          </div>
+          <div class="form-group">
+            <label>Month (optional)</label>
+            <select id="inc-month">
+              <option value="">Unknown</option>
+              <option value="1">January</option><option value="2">February</option>
+              <option value="3">March</option><option value="4">April</option>
+              <option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option>
+              <option value="9">September</option><option value="10">October</option>
+              <option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category <span class="req">*</span></label>
+            <select id="inc-category">
+              <option value="">Select category</option>
+              <option value="ransomware">Ransomware</option>
+              <option value="data-breach">Data Breach</option>
+              <option value="malware">Malware</option>
+              <option value="ddos">DDoS</option>
+              <option value="supply-chain">Supply Chain</option>
+              <option value="espionage">Espionage</option>
+              <option value="ot-ics">OT/ICS</option>
+              <option value="zero-day">Zero-Day</option>
+              <option value="phishing">Phishing</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Severity</label>
+            <select id="inc-severity">
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="info">Informational</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Impact / geography</label>
+          <input type="text" id="inc-impact" placeholder="e.g. Global, Ukraine, USA/Healthcare">
+        </div>
+        <div class="form-group">
+          <label>Description <span class="req">*</span></label>
+          <textarea id="inc-desc" placeholder="What happened, who was affected, key facts, outcome. 2–4 sentences."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Source URL <span class="req">*</span></label>
+          <input type="url" id="inc-source" placeholder="https:// (Wikipedia, news article, official advisory)">
+          <div class="form-hint">Must be a verifiable public source.</div>
+        </div>
+        <button type="button" class="btn-primary btn-github" onclick="submitIncidentGitHub()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          Open GitHub Issue
+        </button>
+      </form>
+    </div>
+
+    <div class="method-card">
+      <div class="badge" style="background:rgba(255,255,255,0.06);color:var(--zp-muted);border-color:var(--zp-border)">No GitHub account?</div>
+      <h2>Submit without GitHub</h2>
+      <form name="submit-incident" method="POST" data-netlify="true" onsubmit="showSuccess(event, 'netlify-incident-success')">
+        <input type="hidden" name="form-name" value="submit-incident">
+        <div class="form-group">
+          <label>Incident name <span class="req">*</span></label>
+          <input type="text" name="title" placeholder="e.g. NotPetya ransomware campaign" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Year <span class="req">*</span></label>
+            <input type="text" name="year" placeholder="e.g. 2017" required>
+          </div>
+          <div class="form-group">
+            <label>Month (optional)</label>
+            <select name="month">
+              <option value="">Unknown</option>
+              <option value="1">January</option><option value="2">February</option>
+              <option value="3">March</option><option value="4">April</option>
+              <option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option>
+              <option value="9">September</option><option value="10">October</option>
+              <option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category <span class="req">*</span></label>
+            <select name="category" required>
+              <option value="">Select category</option>
+              <option>Ransomware</option><option>Data Breach</option><option>Malware</option>
+              <option>DDoS</option><option>Supply Chain</option><option>Espionage</option>
+              <option>OT/ICS</option><option>Zero-Day</option><option>Phishing</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Severity</label>
+            <select name="severity">
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="info">Informational</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Impact / geography</label>
+          <input type="text" name="impact" placeholder="e.g. Global, Ukraine, USA/Healthcare">
+        </div>
+        <div class="form-group">
+          <label>Description <span class="req">*</span></label>
+          <textarea name="description" placeholder="What happened, who was affected, key facts, outcome." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Source URL <span class="req">*</span></label>
+          <input type="url" name="source" placeholder="https://" required>
+          <div class="form-hint">Must be a verifiable public source.</div>
+        </div>
+        <div class="form-group">
+          <label>Your email (optional)</label>
+          <input type="text" name="email" placeholder="you@example.com">
+          <div class="form-hint">Not published. Used only if we need to clarify details.</div>
+        </div>
+        <button type="submit" class="btn-primary">Send submission</button>
+        <div class="success-msg" id="netlify-incident-success">Received — thank you. We'll review and add it within a few days.</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="review-note">
+    <strong>How review works:</strong> Every submission — whether via GitHub or this form — is checked by the Zeroport team before it appears on the calendar. We verify dates, sources, and categorisation. Approved entries are added to the data files and published within a few business days.
+  </div>
+</main>
+
+<footer>
+  <p>A free resource from <a href="https://zeroport.com" target="_blank" rel="noopener">Zeroport</a> &mdash; hardware-enforced remote access for OT and critical infrastructure.</p>
+</footer>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+function showSuccess(e, id) {
+  e.preventDefault();
+  const form = e.target;
+  const msg = document.getElementById(id);
+  // Netlify form POST
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(new FormData(form)).toString()
+  }).then(() => {
+    form.reset();
+    msg.style.display = 'block';
+  }).catch(() => {
+    msg.style.display = 'block'; // show anyway
+  });
+}
+
+function submitEventGitHub() {
+  const title = document.getElementById('ev-title').value.trim();
+  const start = document.getElementById('ev-start').value;
+  const end = document.getElementById('ev-end').value;
+  const location = document.getElementById('ev-location').value.trim();
+  const region = document.getElementById('ev-region').value;
+  const category = document.getElementById('ev-category').value;
+  const url = document.getElementById('ev-url').value.trim();
+  const desc = document.getElementById('ev-desc').value.trim();
+
+  if (!title || !start || !location || !region || !category || !url) {
+    alert('Please fill in all required fields before opening the GitHub issue.');
+    return;
+  }
+
+  const body = `## Event Submission
+
+**Event name:** ${title}
+**Start date:** ${start}
+**End date:** ${end || 'N/A'}
+**Location:** ${location}
+**Region:** ${region}
+**Category:** ${category}
+**Official URL:** ${url}
+**Description:** ${desc || 'N/A'}
+
+---
+*Submitted via zeroport-cyber-calendar.netlify.app*`;
+
+  const issueUrl = 'https://github.com/yotamgutman/zeroport-cyber-calendar/issues/new?'
+    + 'template=suggest-event.md'
+    + '&title=' + encodeURIComponent('[Event] ' + title)
+    + '&body=' + encodeURIComponent(body);
+
+  window.open(issueUrl, '_blank');
+}
+
+function submitIncidentGitHub() {
+  const title = document.getElementById('inc-title').value.trim();
+  const year = document.getElementById('inc-year').value.trim();
+  const month = document.getElementById('inc-month').value;
+  const category = document.getElementById('inc-category').value;
+  const severity = document.getElementById('inc-severity').value;
+  const impact = document.getElementById('inc-impact').value.trim();
+  const desc = document.getElementById('inc-desc').value.trim();
+  const source = document.getElementById('inc-source').value.trim();
+
+  if (!title || !year || !category || !desc || !source) {
+    alert('Please fill in all required fields before opening the GitHub issue.');
+    return;
+  }
+
+  const body = `## Incident Submission
+
+**Incident name:** ${title}
+**Year:** ${year}
+**Month:** ${month || 'Unknown'}
+**Category:** ${category}
+**Severity:** ${severity}
+**Impact / geography:** ${impact || 'N/A'}
+**Description:** ${desc}
+**Source URL:** ${source}
+
+---
+*Submitted via zeroport-cyber-calendar.netlify.app*`;
+
+  const issueUrl = 'https://github.com/yotamgutman/zeroport-cyber-calendar/issues/new?'
+    + 'template=suggest-incident.md'
+    + '&title=' + encodeURIComponent('[Incident] ' + title)
+    + '&body=' + encodeURIComponent(body);
+
+  window.open(issueUrl, '_blank');
+}
+</script>
+</body>
+</html>

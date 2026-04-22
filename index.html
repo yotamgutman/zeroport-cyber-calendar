@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Events Calendar 2026 | Zeroport</title>
+
+<meta name="description" content="The definitive cybersecurity event calendar for 2026 — conferences, summits, and hacker events worldwide. Plus a searchable history of every major cyber incident since 2000. Powered by Zeroport.">
+<meta name="keywords" content="cybersecurity conferences 2026, infosec events, Black Hat, DEF CON, RSA Conference, cybersecurity calendar, cyber incidents, data breaches, ransomware history">
+<meta name="author" content="Zeroport">
+<meta property="og:title" content="Cybersecurity Events Calendar 2026 | Zeroport">
+<meta property="og:description" content="134 confirmed 2026 cybersecurity events and 166 historical incidents from 2000–2024. The security professional's calendar, powered by Zeroport.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zeroport.com/og-image.png">
+<meta name="twitter:image" content="https://zeroport.com/og-image.png">
+<meta property="og:url" content="https://zeroport-cyber-calendar.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zeroport Cyber Calendar 2026">
+<meta name="twitter:description" content="134 confirmed 2026 cybersecurity events + 166 historical incidents. Free resource from Zeroport.">
+<link rel="canonical" href="https://zeroport-cyber-calendar.netlify.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Cybersecurity Events Calendar 2026",
+  "description": "134 confirmed 2026 cybersecurity conferences, summits, and hacker events worldwide. Plus a searchable history of major cyber incidents since 2000. Powered by Zeroport.",
+  "url": "https://zeroport-cyber-calendar.netlify.app/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zeroport",
+    "url": "https://zeroport.com"
+  },
+  "keywords": "cybersecurity conferences 2026, infosec events, Black Hat, DEF CON, RSA Conference, cybersecurity calendar, cyber incidents"
+}
+</script>
+
+<style>
+/* ── ZEROPORT BRAND TOKENS ───────────────────────────────────────── */
+:root {
+  --zp-black:    #1B191F;
+  --zp-dark1:    #272036;
+  --zp-dark2:    #372E4B;
+  --zp-purple:   #8846FF;
+  --zp-purple-dim: rgba(136,70,255,0.15);
+  --zp-purple-border: rgba(136,70,255,0.35);
+  --zp-white:    #FFFFFF;
+  --zp-light:    #E6E6E6;
+  --zp-muted:    #9B96A8;
+  --zp-surface:  #1E1B27;
+  --zp-card:     #231F2E;
+  --zp-border:   rgba(255,255,255,0.07);
+  --zp-border-hover: rgba(136,70,255,0.4);
+
+  /* severity */
+  --sev-critical: #FF4D4D;
+  --sev-high:     #FF8C42;
+  --sev-medium:   #FFD166;
+  --sev-info:     #8846FF;
+
+  --font-primary: 'Space Grotesk', sans-serif;
+  --font-mono: 'Space Grotesk', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--zp-black);
+  color: var(--zp-white);
+  font-family: var(--font-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── SR-ONLY ─────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── LOGO SVG ────────────────────────────────────────────────────── */
+.logo-svg { width: 28px; height: 28px; flex-shrink: 0; }
+
+/* ── PROMO BANNER ────────────────────────────────────────────────── */
+#top-banner {
+  background: #8846FF;
+  padding: 9px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ── TOPBAR ──────────────────────────────────────────────────────── */
+.topbar {
+  background: var(--zp-black);
+  border-bottom: 1px solid var(--zp-border);
+  padding: 0 32px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--zp-white);
+}
+.brand-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--zp-border);
+  flex-shrink: 0;
+}
+.brand-product {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zp-purple);
+}
+.topbar-nav {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  align-items: center;
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--zp-muted);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 4px;
+  transition: all 0.15s;
+  text-transform: uppercase;
+}
+.nav-btn:hover { color: var(--zp-white); background: rgba(255,255,255,0.05); }
+.nav-btn.active { color: var(--zp-purple); background: var(--zp-purple-dim); }
+
+/* Submit CTA button in nav */
+.nav-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--zp-purple);
+  color: var(--zp-purple);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 5px 14px;
+  border-radius: 4px;
+  transition: all 0.15s;
+  text-decoration: none;
+  margin-left: 8px;
+}
+.nav-submit-btn:hover {
+  background: var(--zp-purple-dim);
+  border-color: var(--zp-purple);
+  color: var(--zp-white);
+}
+
+.topbar-count {
+  font-size: 11px;
+  color: var(--zp-muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ── HOW-TO BANNER ───────────────────────────────────────────────── */
+.howto-banner {
+  background: var(--zp-surface);
+  border-bottom: 1px solid var(--zp-border);
+  font-size: 12px;
+}
+.howto-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 32px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--zp-muted);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: color 0.15s;
+  list-style: none;
+}
+.howto-trigger:hover { color: var(--zp-light); }
+.howto-trigger::marker { display: none; }
+.howto-trigger::-webkit-details-marker { display: none; }
+.howto-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+  font-style: normal;
+}
+details[open] .howto-arrow { transform: rotate(180deg); }
+.howto-content {
+  padding: 14px 32px 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 24px;
+  border-top: 1px solid var(--zp-border);
+}
+.howto-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--zp-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.howto-item-icon {
+  color: var(--zp-purple);
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 13px;
+}
+
+/* ── LAYOUT ──────────────────────────────────────────────────────── */
+.main { max-width: 1200px; margin: 0 auto; padding: 32px 32px 80px; }
+
+/* ── FILTERS ─────────────────────────────────────────────────────── */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  align-items: center;
+}
+.search-wrap { position: relative; }
+.search-wrap input {
+  background: var(--zp-card);
+  border: 1px solid var(--zp-border);
+  color: var(--zp-white);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  padding: 8px 12px 8px 34px;
+  border-radius: 5px;
+  width: 200px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-wrap input:focus { border-color: var(--zp-purple-border); }
+.search-wrap input::placeholder { color: var(--zp-muted); }
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--zp-muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+select {
+  background: var(--zp-card);
+  border: 1px solid var(--zp-border);
+  color: var(--zp-white);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+select:focus { border-color: var(--zp-purple-border); }
+.chip-group { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip {
+  background: var(--zp-card);
+  border: 1px solid var(--zp-border);
+  color: var(--zp-muted);
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip:hover { color: var(--zp-white); border-color: rgba(255,255,255,0.2); }
+.chip.active {
+  background: var(--zp-purple-dim);
+  border-color: var(--zp-purple);
+  color: var(--zp-purple);
+}
+.result-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--zp-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── MONTH GROUP ─────────────────────────────────────────────────── */
+.month-group { margin-bottom: 36px; }
+.month-header {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--zp-muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--zp-border);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.month-count {
+  background: var(--zp-dark2);
+  color: var(--zp-muted);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+/* ── EVENT CARDS ─────────────────────────────────────────────────── */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+}
+.event-card {
+  background: var(--zp-card);
+  border: 1px solid var(--zp-border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.event-card:hover { border-color: var(--zp-purple-border); background: #271E35; }
+.event-card-top { display: flex; align-items: flex-start; gap: 12px; }
+.event-date-block { text-align: center; flex-shrink: 0; min-width: 32px; }
+.event-day { font-size: 22px; font-weight: 700; line-height: 1; }
+.event-mon { font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--zp-muted); margin-top: 1px; }
+.event-meta { flex: 1; min-width: 0; }
+.event-title { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--zp-white); margin-bottom: 3px; }
+.event-location { font-size: 11px; color: var(--zp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.event-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+/* ── INCIDENT ROWS ───────────────────────────────────────────────── */
+.incidents-list { display: flex; flex-direction: column; gap: 8px; }
+.incident-row {
+  background: var(--zp-card);
+  border: 1px solid var(--zp-border);
+  border-left: 3px solid var(--zp-muted);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.incident-row:hover { background: #271E35; }
+.incident-date-block { min-width: 46px; text-align: center; flex-shrink: 0; }
+.incident-day { font-size: 17px; font-weight: 700; line-height: 1; }
+.incident-mon { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--zp-muted); }
+.incident-yr { font-size: 11px; font-weight: 600; color: var(--zp-muted); margin-top: 2px; }
+.incident-body { flex: 1; min-width: 0; }
+.incident-badges { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 5px; }
+.incident-title { font-size: 13px; font-weight: 600; color: var(--zp-white); margin-bottom: 4px; line-height: 1.3; }
+.incident-desc { font-size: 12px; color: var(--zp-muted); line-height: 1.5; }
+
+/* ── TODAY VIEW ──────────────────────────────────────────────────── */
+.today-hero {
+  border: 1px solid var(--zp-purple-border);
+  background: var(--zp-purple-dim);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.today-label { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--zp-purple); margin-bottom: 4px; }
+.today-date { font-size: 26px; font-weight: 700; color: var(--zp-white); }
+
+/* ── MODAL ───────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(10,8,15,0.88);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.overlay.hidden { display: none; }
+.modal {
+  background: var(--zp-card);
+  border: 1px solid var(--zp-purple-border);
+  border-radius: 8px;
+  max-width: 580px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px;
+}
+.modal h2 { font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--zp-white); margin: 12px 0 8px; }
+.modal-meta { font-size: 12px; color: var(--zp-purple); font-weight: 600; margin-bottom: 14px; line-height: 1.8; }
+.modal-desc { font-size: 13px; color: var(--zp-light); line-height: 1.7; margin-bottom: 16px; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 16px; }
+.modal-tag {
+  background: var(--zp-dark2);
+  color: var(--zp-muted);
+  border: 1px solid var(--zp-border);
+  font-size: 10px; letter-spacing: 0.06em;
+  padding: 2px 7px; border-radius: 3px;
+}
+.modal-link { color: var(--zp-purple); font-size: 12px; text-decoration: none; display: block; margin-bottom: 16px; }
+.modal-link:hover { text-decoration: underline; }
+.modal-close {
+  background: var(--zp-dark2);
+  border: none; color: var(--zp-muted);
+  font-family: var(--font-primary); font-size: 12px;
+  padding: 8px 16px; border-radius: 4px;
+  cursor: pointer; font-weight: 500;
+}
+.modal-close:hover { color: var(--zp-white); }
+
+/* ── EMPTY STATE ─────────────────────────────────────────────────── */
+.empty {
+  text-align: center;
+  color: var(--zp-muted);
+  padding: 60px 20px;
+  font-size: 13px;
+}
+
+/* ── LOADING STATE ───────────────────────────────────────────────── */
+.loading {
+  text-align: center;
+  color: var(--zp-muted);
+  padding: 80px 20px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.loading-dot {
+  display: inline-block;
+  animation: blink 1.2s infinite step-start;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.4s; }
+.loading-dot:nth-child(3) { animation-delay: 0.8s; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ── ABOUT SECTION ───────────────────────────────────────────────── */
+.about-section {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  padding: 0 32px;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 680px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+.about-card {
+  background: var(--zp-card);
+  border: 1px solid var(--zp-border);
+  border-radius: 8px;
+  padding: 24px 28px;
+}
+.about-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zp-purple);
+  margin-bottom: 12px;
+}
+.about-card-body {
+  font-size: 13px;
+  color: var(--zp-light);
+  line-height: 1.7;
+}
+.about-card-body a {
+  color: var(--zp-purple);
+  text-decoration: none;
+}
+.about-card-body a:hover { text-decoration: underline; }
+.about-placeholder {
+  color: var(--zp-muted);
+  font-style: italic;
+}
+
+/* ── FOOTER ──────────────────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--zp-border);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--zp-muted);
+}
+.footer a { color: var(--zp-purple); text-decoration: none; }
+
+/* ── SCROLLBAR ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--zp-dark2); border-radius: 3px; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .topbar { padding: 0 16px; gap: 10px; }
+  .main { padding: 20px 16px 60px; }
+  .howto-trigger { padding: 10px 16px; }
+  .howto-content { padding: 14px 16px 18px; }
+  .about-section { padding: 0 16px; }
+  .footer { padding: 16px; flex-direction: column; gap: 6px; text-align: center; }
+  .nav-submit-btn { display: none; }
+  .topbar-count { display: none; }
+}
+</style>
+</head>
+<body>
+
+<h1 class="sr-only">Cybersecurity Events Calendar 2026 — Conferences, Summits &amp; Incident History</h1>
+
+<!-- PROMO BANNER -->
+<div id="top-banner" style="background:#8846FF;padding:9px 32px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:12px;font-weight:500;letter-spacing:0.03em;">
+  <span style="color:rgba(255,255,255,0.85)">Hardware-enforced remote access. Zero exposure. Zero IP dependency.</span>
+  <a href="https://zeroport.com/demo" target="_blank" rel="noopener" style="color:#fff;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);padding:4px 14px;border-radius:4px;text-decoration:none;font-weight:600;white-space:nowrap;transition:background 0.15s" onmouseover="this.style.background='rgba(255,255,255,0.28)'" onmouseout="this.style.background='rgba(255,255,255,0.18)'">Book a demo &rarr;</a>
+  <button onclick="document.getElementById('top-banner').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:16px;padding:0;margin-left:8px;line-height:1" title="Dismiss">&times;</button>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a class="brand" href="https://zeroport-cyber-calendar.netlify.app/">
+    <span class="brand-name">Zeroport</span>
+    <span class="brand-sep"></span>
+    <span class="brand-product">Cyber Calendar</span>
+  </a>
+  <nav class="topbar-nav">
+    <button class="nav-btn active" onclick="setView('events')" id="nav-events">Events 2026</button>
+    <button class="nav-btn" onclick="setView('history')" id="nav-history">History</button>
+    <button class="nav-btn" onclick="setView('today')" id="nav-today">Today</button>
+    <a class="nav-submit-btn" href="/submit.html">+ Submit Event</a>
+  </nav>
+  <span class="topbar-count" id="topbar-count">Loading&hellip;</span>
+</header>
+
+<!-- HOW TO USE COLLAPSIBLE BANNER -->
+<details class="howto-banner">
+  <summary class="howto-trigger">
+    <span class="howto-arrow">&#8964;</span>
+    How to use this calendar
+  </summary>
+  <div class="howto-content">
+    <div class="howto-item">
+      <span class="howto-item-icon">&#128197;</span>
+      <span>Browse <strong>134 confirmed 2026 cybersecurity events</strong> by month, region, and category</span>
+    </div>
+    <div class="howto-item">
+      <span class="howto-item-icon">&#128274;</span>
+      <span>Explore <strong>166 historical cyber incidents</strong> from 2000 to 2024</span>
+    </div>
+    <div class="howto-item">
+      <span class="howto-item-icon">&#43;</span>
+      <span>Submit missing events via the <a href="/submit.html" style="color:var(--zp-purple);text-decoration:none">Submit page</a> or comment below</span>
+    </div>
+    <div class="howto-item">
+      <span class="howto-item-icon">&#10003;</span>
+      <span>Data is community-curated and reviewed by Zeroport before publishing</span>
+    </div>
+  </div>
+</details>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="main-content">
+  <div class="loading">Loading calendar data<span class="loading-dot">.</span><span class="loading-dot">.</span><span class="loading-dot">.</span></div>
+</main>
+
+<!-- MODAL OVERLAY -->
+<div class="overlay hidden" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" aria-label="About">
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-card-title">About this project</div>
+      <div class="about-card-body">
+        <span class="about-placeholder">[PLACEHOLDER: Why Zeroport built this &mdash; text coming soon]</span>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-title">About Zeroport</div>
+      <div class="about-card-body">
+        Zeroport builds hardware-enforced remote access. No IP dependency. No network path. Just pixels out and keyboard in. Used by OT security teams and critical infrastructure operators who can't afford a tunnel into their plant network.
+        <br><br>
+        <a href="https://zeroport.com" target="_blank" rel="noopener">Visit zeroport.com &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GISCUS COMMENTS -->
+<div class="giscus-wrapper" style="max-width:1200px;margin:48px auto;padding:0 24px">
+  <h2 style="color:#E6E6E6;font-size:20px;margin-bottom:24px;font-weight:600">Community</h2>
+  <script src="https://giscus.app/client.js"
+    data-repo="PLACEHOLDER_REPO"
+    data-repo-id="PLACEHOLDER_REPO_ID"
+    data-category="General"
+    data-category-id="PLACEHOLDER_CATEGORY_ID"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="dark"
+    data-lang="en"
+    crossorigin="anonymous"
+    async>
+  </script>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span>Zeroport Cyber Calendar &nbsp;&middot;&nbsp; <a href="https://zeroport.com/" target="_blank" rel="noopener">zeroport.com</a></span>
+  <span id="footer-count">Loading&hellip;</span>
+</footer>
+
+<!-- FLOATING DEMO CTA -->
+<a href="https://zeroport.com/demo" target="_blank" rel="noopener" title="Book a Zeroport demo" style="position:fixed;bottom:28px;right:28px;z-index:500;background:#8846FF;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.04em;padding:11px 20px;border-radius:6px;text-decoration:none;box-shadow:0 4px 24px rgba(136,70,255,0.4);display:flex;align-items:center;gap:8px;transition:background 0.15s" onmouseover="this.style.background='#7333ee';this.style.boxShadow='0 4px 32px rgba(136,70,255,0.6)'" onmouseout="this.style.background='#8846FF';this.style.boxShadow='0 4px 24px rgba(136,70,255,0.4)'">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="2" width="12" height="10" rx="1.5" stroke="white" stroke-width="1.4"></rect>
+    <path d="M1 5h12" stroke="white" stroke-width="1.4"></path>
+    <path d="M4 1v2M10 1v2" stroke="white" stroke-width="1.4" stroke-linecap="round"></path>
+  </svg>
+  Book a demo
+</a>
+
+<script>
+// ── CATEGORY COLORS ───────────────────────────────────────────────
+const CAT_COLORS = {
+  'conference':         '#4A9EFF',
+  'hacker-conference':  '#8846FF',
+  'trade-show':         '#9B59B6',
+  'government':         '#2ECC71',
+  'academic':           '#F39C12',
+  'training':           '#1ABC9C',
+  'ctf-competition':    '#E74C3C',
+  'malware':            '#E74C3C',
+  'ransomware':         '#C0392B',
+  'data-breach':        '#E67E22',
+  'apt':                '#8846FF',
+  'cyberwar':           '#6C7A89',
+  'supply-chain':       '#F1C40F',
+  'vulnerability':      '#00BCD4',
+  'law-enforcement':    '#27AE60',
+  'crypto':             '#F39C12',
+  'social-engineering': '#E91E63',
+  'ddos':               '#3498DB',
+  'financial':          '#16A085',
+  'whistleblower':      '#9C27B0',
+  'hacktivism':         '#FF5722',
+  'spyware':            '#795548',
+  'milestone':          '#607D8B',
+};
+
+const SEV_COLORS = {
+  critical: '#FF4D4D',
+  high:     '#FF8C42',
+  medium:   '#FFD166',
+  info:     '#8846FF',
+};
+
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ── STATE ─────────────────────────────────────────────────────────
+let EVENTS = [];
+let INCIDENTS = [];
+let view = 'events';
+let search = '';
+let catFilter = 'all';
+let regionFilter = 'all';
+let monthFilter = 'all';
+
+// ── VIEW SWITCHING ────────────────────────────────────────────────
+function setView(v) {
+  view = v;
+  catFilter = 'all';
+  search = '';
+  monthFilter = 'all';
+  regionFilter = 'all';
+  ['events','history','today'].forEach(id => {
+    document.getElementById('nav-' + id).classList.toggle('active', id === v);
+  });
+  render();
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────
+function tagEl(text, color) {
+  return `<span class="tag" style="background:${color}22;color:${color}">${text}</span>`;
+}
+function tagElPlain(text) {
+  return `<span class="tag" style="background:#372E4B;color:#9B96A8">${text}</span>`;
+}
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ── FILTER LOGIC ──────────────────────────────────────────────────
+function filteredEvents() {
+  return EVENTS.filter(e => {
+    if (catFilter !== 'all' && e.category !== catFilter) return false;
+    if (regionFilter !== 'all' && e.region !== regionFilter) return false;
+    if (monthFilter !== 'all' && e.month !== parseInt(monthFilter)) return false;
+    if (search) {
+      const q = search.toLowerCase();
+      if (!e.title.toLowerCase().includes(q) && !e.location.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => a.month - b.month || a.day - b.day);
+}
+
+function filteredIncidents() {
+  return INCIDENTS.filter(i => {
+    if (catFilter !== 'all' && i.category !== catFilter) return false;
+    if (monthFilter !== 'all' && i.month !== parseInt(monthFilter)) return false;
+    if (search) {
+      const q = search.toLowerCase();
+      if (!i.title.toLowerCase().includes(q) && !i.description.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => a.month - b.month || a.day - b.day || String(a.year).localeCompare(String(b.year)));
+}
+
+// ── FILTERS BAR ───────────────────────────────────────────────────
+function filtersBarEvents() {
+  const months = [1,2,3,4,5,6,7,8,9,10,11,12];
+  const regions = ['all','North America','Europe','APAC','Middle East','Africa','Latin America','Global'];
+  const cats = ['all','conference','hacker-conference','trade-show','government','academic','training'];
+  return `
+<div class="filters">
+  <div class="search-wrap">
+    <span class="search-icon">&#8981;</span>
+    <input type="text" placeholder="Search events..." value="${escHtml(search)}" id="search-input" oninput="search=this.value;render()">
+  </div>
+  <select onchange="monthFilter=this.value;render()">
+    <option value="all" ${monthFilter==='all'?'selected':''}>All months</option>
+    ${months.map(m=>`<option value="${m}" ${monthFilter==m?'selected':''}>${MONTHS[m-1]} 2026</option>`).join('')}
+  </select>
+  <select onchange="regionFilter=this.value;render()">
+    ${regions.map(r=>`<option value="${r}" ${regionFilter===r?'selected':''}>${r==='all'?'All regions':r}</option>`).join('')}
+  </select>
+  <div class="chip-group">
+    ${cats.map(c=>`<button class="chip ${catFilter===c?'active':''}" style="${catFilter===c&&c!=='all'?'background:'+CAT_COLORS[c]+'22;border-color:'+CAT_COLORS[c]+';color:'+CAT_COLORS[c]:''}" onclick="catFilter='${c}';render()">${c==='all'?'ALL':c.toUpperCase()}</button>`).join('')}
+  </div>
+  <span class="result-count" id="result-count"></span>
+</div>`;
+}
+
+function filtersBarHistory() {
+  const cats = ['all','malware','ransomware','data-breach','apt','cyberwar','supply-chain','vulnerability','law-enforcement','crypto','social-engineering','ddos','financial','hacktivism','spyware','whistleblower'];
+  return `
+<div class="filters">
+  <div class="search-wrap">
+    <span class="search-icon">&#8981;</span>
+    <input type="text" placeholder="Search incidents..." value="${escHtml(search)}" id="search-input" oninput="search=this.value;render()">
+  </div>
+  <select onchange="monthFilter=this.value;render()">
+    <option value="all" ${monthFilter==='all'?'selected':''}>All months</option>
+    ${MONTHS.map((m,i)=>`<option value="${i+1}" ${monthFilter==i+1?'selected':''}>${m}</option>`).join('')}
+  </select>
+  <div class="chip-group">
+    ${cats.map(c=>`<button class="chip ${catFilter===c?'active':''}" style="${catFilter===c&&c!=='all'?'background:'+(CAT_COLORS[c]||'#6C7A89')+'22;border-color:'+(CAT_COLORS[c]||'#6C7A89')+';color:'+(CAT_COLORS[c]||'#6C7A89'):''}" onclick="catFilter='${c}';render()">${c==='all'?'ALL':c.replace('-','&#8209;').toUpperCase()}</button>`).join('')}
+  </div>
+  <span class="result-count" id="result-count"></span>
+</div>`;
+}
+
+// ── MODALS ────────────────────────────────────────────────────────
+function openEvent(id) {
+  const e = EVENTS.find(x => x.id === id);
+  if (!e) return;
+  const col = CAT_COLORS[e.category] || '#8846FF';
+  document.getElementById('modal').innerHTML = `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      ${tagEl(e.category, col)}
+      ${tagElPlain(e.region)}
+    </div>
+    <h2>${escHtml(e.title)}</h2>
+    <div class="modal-meta">
+      &#128197; ${escHtml(e.dates)}<br>
+      &#128205; ${escHtml(e.location)}${e.venue?'<br>&#127963; '+escHtml(e.venue):''}
+    </div>
+    <p class="modal-desc">${escHtml(e.description)}</p>
+    ${e.url?`<a class="modal-link" href="${escHtml(e.url)}" target="_blank" rel="noopener">Official website &rarr;</a>`:''}
+    <button class="modal-close" onclick="closeModal()">Close</button>`;
+  document.getElementById('overlay').classList.remove('hidden');
+}
+
+function openIncident(id) {
+  const i = INCIDENTS.find(x => x.id === id);
+  if (!i) return;
+  const col = CAT_COLORS[i.category] || '#6C7A89';
+  const sc = SEV_COLORS[i.severity] || '#9B96A8';
+  document.getElementById('modal').innerHTML = `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+      ${tagEl(i.category, col)}
+      ${tagEl(i.severity.toUpperCase(), sc)}
+      <span style="margin-left:auto;font-size:12px;color:#9B96A8;font-weight:600">${MONTHS[i.month-1]} ${i.day}, ${i.year}</span>
+    </div>
+    <h2>${escHtml(i.title)}</h2>
+    <div class="modal-meta">&#128205; ${escHtml(i.impact||'')}</div>
+    <p class="modal-desc">${escHtml(i.description)}</p>
+    ${i.tags&&i.tags.length?`<div class="modal-tags">${i.tags.map(t=>`<span class="modal-tag">#${escHtml(t)}</span>`).join('')}</div>`:''}
+    ${i.source?`<a class="modal-link" href="${escHtml(i.source)}" target="_blank" rel="noopener">Source &rarr;</a>`:''}
+    <button class="modal-close" onclick="closeModal()">Close</button>`;
+  document.getElementById('overlay').classList.remove('hidden');
+}
+
+function closeModal(evt) {
+  if (!evt || evt.target === document.getElementById('overlay')) {
+    document.getElementById('overlay').classList.add('hidden');
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── RENDER ────────────────────────────────────────────────────────
+function render() {
+  const container = document.getElementById('main-content');
+  if (view === 'today')   { renderToday(container);   return; }
+  if (view === 'events')  { renderEvents(container);  return; }
+  if (view === 'history') { renderHistory(container); return; }
+}
+
+function renderEvents(container) {
+  const evts = filteredEvents();
+  const groups = {};
+  evts.forEach(e => { if (!groups[e.month]) groups[e.month]=[]; groups[e.month].push(e); });
+
+  let html = filtersBarEvents();
+  if (evts.length === 0) {
+    html += '<div class="empty">No events match your filters.</div>';
+  } else {
+    Object.entries(groups).forEach(([m, arr]) => {
+      html += `<div class="month-group">
+        <div class="month-header">${MONTHS[parseInt(m)-1]} 2026 <span class="month-count">${arr.length}</span></div>
+        <div class="events-grid">`;
+      arr.forEach(e => {
+        const col = CAT_COLORS[e.category] || '#8846FF';
+        html += `<div class="event-card" onclick="openEvent(${e.id})">
+          <div class="event-card-top">
+            <div class="event-date-block">
+              <div class="event-day" style="color:${col}">${e.day}</div>
+              <div class="event-mon">${MONTHS[e.month-1]}</div>
+            </div>
+            <div class="event-meta">
+              <div class="event-title">${escHtml(e.title)}</div>
+              <div class="event-location">&#128205; ${escHtml(e.location)}</div>
+            </div>
+          </div>
+          <div class="event-tags">
+            ${tagEl(e.category, col)}
+            ${tagElPlain(e.region)}
+          </div>
+        </div>`;
+      });
+      html += '</div></div>';
+    });
+  }
+  container.innerHTML = html;
+  document.getElementById('topbar-count').textContent = EVENTS.length + ' events \u00b7 ' + INCIDENTS.length + ' incidents';
+  const rc = document.getElementById('result-count');
+  if (rc) rc.textContent = evts.length + ' events';
+}
+
+function renderHistory(container) {
+  const incs = filteredIncidents();
+  const groups = {};
+  incs.forEach(i => { if (!groups[i.month]) groups[i.month]=[]; groups[i.month].push(i); });
+
+  let html = filtersBarHistory();
+  if (incs.length === 0) {
+    html += '<div class="empty">No incidents match your filters.</div>';
+  } else {
+    Object.entries(groups).forEach(([m, arr]) => {
+      html += `<div class="month-group">
+        <div class="month-header">${MONTHS[parseInt(m)-1]} <span class="month-count">${arr.length}</span></div>
+        <div class="incidents-list">`;
+      arr.forEach(i => {
+        const col = CAT_COLORS[i.category] || '#6C7A89';
+        const sc = SEV_COLORS[i.severity] || '#9B96A8';
+        html += `<div class="incident-row" onclick="openIncident(${i.id})" style="border-left-color:${col}">
+          <div class="incident-date-block">
+            <div class="incident-day" style="color:${col}">${i.day}</div>
+            <div class="incident-mon">${MONTHS[i.month-1]}</div>
+            <div class="incident-yr">${i.year}</div>
+          </div>
+          <div class="incident-body">
+            <div class="incident-badges">
+              ${tagEl(i.category, col)}
+              ${tagEl(i.severity, sc)}
+            </div>
+            <div class="incident-title">${escHtml(i.title)}</div>
+            <div class="incident-desc">${escHtml(i.description.slice(0,160))}...</div>
+          </div>
+        </div>`;
+      });
+      html += '</div></div>';
+    });
+  }
+  container.innerHTML = html;
+  const rc = document.getElementById('result-count');
+  if (rc) rc.textContent = incs.length + ' incidents';
+}
+
+function renderToday(container) {
+  const now = new Date();
+  const m = now.getMonth() + 1;
+  const d = now.getDate();
+  const dayName = now.toLocaleDateString('en-US', {weekday:'long'});
+  const fullDate = now.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+
+  const todayIncs = INCIDENTS.filter(i => i.month === m && i.day === d);
+  const thisMonthEvts = EVENTS.filter(e => e.month === m).sort((a,b) => a.day - b.day);
+
+  let html = `
+    <div class="today-hero">
+      <div class="today-label">Today</div>
+      <div class="today-date">${dayName}, ${fullDate}</div>
+    </div>`;
+
+  if (todayIncs.length > 0) {
+    html += `<div class="month-group">
+      <div class="month-header">On this day in history <span class="month-count">${todayIncs.length}</span></div>
+      <div class="incidents-list">`;
+    todayIncs.forEach(i => {
+      const col = CAT_COLORS[i.category] || '#6C7A89';
+      const sc = SEV_COLORS[i.severity] || '#9B96A8';
+      html += `<div class="incident-row" onclick="openIncident(${i.id})" style="border-left-color:${col}">
+        <div class="incident-date-block">
+          <div class="incident-day" style="color:${col}">${i.day}</div>
+          <div class="incident-mon">${MONTHS[i.month-1]}</div>
+          <div class="incident-yr">${i.year}</div>
+        </div>
+        <div class="incident-body">
+          <div class="incident-badges">${tagEl(i.category,col)} ${tagEl(i.severity,sc)}</div>
+          <div class="incident-title">${escHtml(i.title)}</div>
+          <div class="incident-desc">${escHtml(i.description.slice(0,160))}...</div>
+        </div>
+      </div>`;
+    });
+    html += '</div></div>';
+  } else {
+    html += `<div class="month-group">
+      <div class="month-header">On this day in history</div>
+      <div class="empty" style="padding:20px 0">No recorded incidents on ${MONTHS[m-1]} ${d}.</div>
+    </div>`;
+  }
+
+  if (thisMonthEvts.length > 0) {
+    html += `<div class="month-group">
+      <div class="month-header">Events this month &mdash; ${MONTHS[m-1]} 2026 <span class="month-count">${thisMonthEvts.length}</span></div>
+      <div class="events-grid">`;
+    thisMonthEvts.forEach(e => {
+      const col = CAT_COLORS[e.category] || '#8846FF';
+      html += `<div class="event-card" onclick="openEvent(${e.id})">
+        <div class="event-card-top">
+          <div class="event-date-block">
+            <div class="event-day" style="color:${col}">${e.day}</div>
+            <div class="event-mon">${MONTHS[e.month-1]}</div>
+          </div>
+          <div class="event-meta">
+            <div class="event-title">${escHtml(e.title)}</div>
+            <div class="event-location">&#128205; ${escHtml(e.location)}</div>
+          </div>
+        </div>
+        <div class="event-tags">${tagEl(e.category,col)} ${tagElPlain(e.region)}</div>
+      </div>`;
+    });
+    html += '</div></div>';
+  }
+
+  container.innerHTML = html;
+  document.getElementById('topbar-count').textContent = EVENTS.length + ' events \u00b7 ' + INCIDENTS.length + ' incidents';
+  document.getElementById('footer-count').textContent = EVENTS.length + ' events \u00b7 ' + INCIDENTS.length + ' incidents \u00b7 2000\u20132026';
+}
+
+// ── DATA LOADING ──────────────────────────────────────────────────
+async function loadData() {
+  try {
+    const [eventsRes, incidentsRes] = await Promise.all([
+      fetch('data/events.json'),
+      fetch('data/incidents.json')
+    ]);
+    if (!eventsRes.ok) throw new Error('Failed to load events.json: ' + eventsRes.status);
+    if (!incidentsRes.ok) throw new Error('Failed to load incidents.json: ' + incidentsRes.status);
+
+    EVENTS = await eventsRes.json();
+    INCIDENTS = await incidentsRes.json();
+
+    // Update static counts
+    document.getElementById('topbar-count').textContent = EVENTS.length + ' events \u00b7 ' + INCIDENTS.length + ' incidents';
+    document.getElementById('footer-count').textContent = EVENTS.length + ' events \u00b7 ' + INCIDENTS.length + ' incidents \u00b7 2000\u20132026';
+
+    render();
+  } catch (err) {
+    console.error(err);
+    document.getElementById('main-content').innerHTML = `
+      <div class="empty">
+        <p style="margin-bottom:8px">Failed to load calendar data.</p>
+        <p style="font-size:11px;color:#9B96A8">${escHtml(err.message)}</p>
+      </div>`;
+    document.getElementById('topbar-count').textContent = 'Load error';
+    document.getElementById('footer-count').textContent = '';
+  }
+}
+
+loadData();
+</script>
+
+</body>
+</html>
