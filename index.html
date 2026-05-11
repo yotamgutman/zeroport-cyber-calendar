@@ -541,6 +541,33 @@ select:focus { border-color: var(--zp-purple-border); }
 }
 .footer a { color: var(--zp-purple); text-decoration: none; }
 
+/* ── BANNER CTA + DISMISS ─────────────────────────────────────────── */
+.banner-cta {
+  color: #fff;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 4px 14px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.banner-cta:hover { background: rgba(255,255,255,0.28); }
+.banner-dismiss {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+  margin-left: auto;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.banner-dismiss:hover { color: rgba(255,255,255,0.9); }
+
 /* ── SCROLLBAR ───────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -548,7 +575,9 @@ select:focus { border-color: var(--zp-purple-border); }
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────── */
 @media (max-width: 600px) {
-  .topbar { padding: 0 16px; gap: 10px; }
+  .topbar { padding: 0 16px; gap: 8px; }
+  .brand-sep, .brand-product { display: none; }
+  .nav-btn { font-size: 11px; padding: 5px 10px; }
   .main { padding: 20px 16px 60px; }
   .howto-trigger { padding: 10px 16px; }
   .howto-content { padding: 14px 16px 18px; }
@@ -556,6 +585,12 @@ select:focus { border-color: var(--zp-purple-border); }
   .footer { padding: 16px; flex-direction: column; gap: 6px; text-align: center; }
   .nav-submit-btn { display: none; }
   .topbar-count { display: none; }
+  #top-banner { padding: 8px 16px; flex-wrap: wrap; gap: 8px; }
+  #top-banner span { flex: 1 1 100%; }
+  .chip-group { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .search-wrap { flex: 1; min-width: 120px; }
+  .search-wrap input { width: 100%; }
+  .filters { gap: 6px; }
 }
 </style>
 </head>
@@ -563,11 +598,20 @@ select:focus { border-color: var(--zp-purple-border); }
 
 <h1 class="sr-only">Cybersecurity Events Calendar 2026 — Conferences, Summits &amp; Incident History</h1>
 
+<noscript>
+  <div style="max-width:900px;margin:40px auto;padding:0 24px;color:#E6E6E6;font-family:sans-serif;line-height:1.7">
+    <h2 style="font-size:22px;margin-bottom:12px">Cybersecurity Events Calendar 2026</h2>
+    <p>134 confirmed cybersecurity conferences and events for 2026, plus 166 historical cyber incidents from 2000 to 2024. This interactive calendar requires JavaScript to browse. Please enable JavaScript to use the full calendar.</p>
+    <p style="margin-top:12px">Upcoming events include RSA Conference, Black Hat USA, DEF CON, Infosecurity Europe, and more. The incident history covers ransomware, APT campaigns, data breaches, and zero-days spanning 24 years.</p>
+    <p style="margin-top:12px"><a href="https://zeroport.com" style="color:#8846FF">Learn about Zeroport non-IP remote access &rarr;</a></p>
+  </div>
+</noscript>
+
 <!-- PROMO BANNER -->
-<div id="top-banner" style="background:#8846FF;padding:9px 32px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:12px;font-weight:500;letter-spacing:0.03em;">
+<div id="top-banner">
   <span style="color:rgba(255,255,255,0.85)">Hardware-enforced remote access. Zero exposure. Zero IP dependency.</span>
-  <a href="https://zeroport.com/demo" target="_blank" rel="noopener" style="color:#fff;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);padding:4px 14px;border-radius:4px;text-decoration:none;font-weight:600;white-space:nowrap;transition:background 0.15s" onmouseover="this.style.background='rgba(255,255,255,0.28)'" onmouseout="this.style.background='rgba(255,255,255,0.18)'">Book a demo &rarr;</a>
-  <button onclick="document.getElementById('top-banner').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:16px;padding:0;margin-left:8px;line-height:1" title="Dismiss">&times;</button>
+  <a href="https://zeroport.com/demo" target="_blank" rel="noopener" class="banner-cta">Book a demo &rarr;</a>
+  <button onclick="document.getElementById('top-banner').style.display='none'" class="banner-dismiss" title="Dismiss">&times;</button>
 </div>
 
 <!-- TOPBAR -->
@@ -661,13 +705,13 @@ select:focus { border-color: var(--zp-purple-border); }
     <div class="about-card">
       <div class="about-card-title">About this project</div>
       <div class="about-card-body">
-        <span class="about-placeholder">[PLACEHOLDER: Why Zeroport built this &mdash; text coming soon]</span>
+        We built this to give cybersecurity marketers and practitioners a single place to track upcoming events and explore the history of major incidents — from the earliest known breaches to last year's most damaging attacks. Free, open, and updated continuously. See something missing? <a href="/submit.html">Submit an event or incident &rarr;</a>
       </div>
     </div>
     <div class="about-card">
       <div class="about-card-title">About Zeroport</div>
       <div class="about-card-body">
-        Zeroport builds hardware-enforced remote access. No IP dependency. No network path. Just pixels out and keyboard in. Used by OT security teams and critical infrastructure operators who can't afford a tunnel into their plant network.
+        Zeroport is the first non-IP remote access solution, replacing software risk with hardware-enforced non-IP isolation at the network boundary. The Fantom appliance streams pixels out and accepts keyboard and mouse input in. Your data stays in. Malware stays out.
         <br><br>
         <a href="https://zeroport.com" target="_blank" rel="noopener">Visit zeroport.com &rarr;</a>
       </div>
